@@ -232,7 +232,7 @@
       '</button>';
   }
 
-  $$('[data-room]').forEach(function (box) {
+  $$('.seats[data-room]').forEach(function (box) {
     var roomName = box.getAttribute('data-room');
     box.innerHTML = seats.filter(function (s) { return s.room === roomName; }).map(seatMarkup).join('');
   });
