@@ -362,6 +362,13 @@ svg{display:block}
 .st-done{background:#eef1ee;color:#5f7d68}
 
 .floor-empty{grid-column:1/-1;text-align:center;margin:22px 0;font-size:13px;color:var(--muted)}
+
+/* filtered view: one wide row per matching room */
+.floor.is-filtered{grid-template-columns:minmax(0,1fr)}
+.floor.is-filtered .room{grid-column:1/-1;padding-bottom:16px}
+.floor.is-filtered .room--ceo .seats,
+.floor.is-filtered .room--lead .seats{max-width:270px;width:100%;margin:0 auto}
+.floor.is-filtered .seats--grid{grid-template-columns:repeat(auto-fit,minmax(0,215px));justify-content:center}
 .foot-note{margin:16px 4px 0;font-size:12px;color:var(--muted-2)}
 .foot-note b{color:var(--muted);font-weight:600}
 
@@ -506,6 +513,9 @@ svg{display:block}
 .org-branches::before{
   content:"";position:absolute;top:0;left:50%;width:1.5px;height:16px;background:#ddd6c9;
 }
+.org-branches::after{
+  content:"";position:absolute;top:15px;left:25%;right:25%;height:1.5px;background:#ddd6c9;
+}
 .org-branch{
   position:relative;display:flex;flex-direction:column;gap:9px;align-items:stretch;
   background:#fbfaf6;border:1px solid var(--line-soft);border-radius:14px;
@@ -588,10 +598,9 @@ svg{display:block}
   .sidebar.is-open{transform:translateX(0)}
   .sidebar.is-collapsed{width:290px;flex-basis:290px;padding:18px 16px 16px}
   .sidebar.is-collapsed .brand-copy,
-  .sidebar.is-collapsed .nav-text,
-  .sidebar.is-collapsed .nav-label,
-  .sidebar.is-collapsed .ai-box{display:flex}
+  .sidebar.is-collapsed .nav-text{display:flex}
   .sidebar.is-collapsed .nav-label{display:block}
+  .sidebar.is-collapsed .ai-box{display:block}
   .sidebar.is-collapsed .brand-row{justify-content:flex-start;padding:6px 6px 20px}
   .sidebar.is-collapsed .collapse{display:none}
   .sidebar.is-collapsed .nav-item{justify-content:flex-start;padding:9px 10px}
@@ -639,6 +648,7 @@ svg{display:block}
 
   .org-branches{grid-template-columns:1fr;max-width:420px}
   .org-branches::before{height:14px}
+  .org-branches::after{display:none}
   .org-branch::before{display:none}
   .org-branch{margin-top:6px}
 }

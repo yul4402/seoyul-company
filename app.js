@@ -295,18 +295,32 @@
     var dept = deptFilter.value;
     var status = statusFilter.value;
     var any = false;
+    var shown = 0;
 
     $$('.seat', floor).forEach(function (seat) {
       var ok = (dept === 'all' || seat.getAttribute('data-dept') === dept) &&
                (status === 'all' || seat.getAttribute('data-status') === status);
       seat.hidden = !ok;
-      if (ok) any = true;
+      if (ok) { any = true; shown++; }
     });
 
     $$('.room', floor).forEach(function (room) {
       var visible = room.querySelectorAll('.seat:not([hidden])').length;
       room.hidden = visible === 0;
     });
+
+    var filtered = dept !== 'all' || status !== 'all';
+    floor.classList.toggle('is-filtered', filtered);
+    var teamName = floor.querySelector('.room--team .room-name');
+    if (teamName) {
+      teamName.textContent = (dept === '실행팀' || dept === '파트실') ? dept : '실행팀 & 파트실';
+    }
+    var meta = document.getElementById('floorMeta');
+    if (meta) {
+      meta.textContent = filtered
+        ? '필터 적용 · ' + shown + '자리'
+        : '3개 구역 · 7자리 · 보고 대기 1건';
+    }
 
     floorEmpty.hidden = any;
   }
@@ -493,7 +507,7 @@
   function renderDetail(route) {
     var s = seats.filter(function (x) { return x.id === ROUTE_SEAT[route]; })[0];
     if (!s || !detailBody) return;
-    var related = projects.filter(function (p) {
+    var related = s.id === 'ceo' ? projects.slice() : projects.filter(function (p) {
       return s.projectOwner && (p.owner || '').indexOf(s.projectOwner) >= 0;
     });
     detailBody.innerHTML =

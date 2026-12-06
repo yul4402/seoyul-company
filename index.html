@@ -32,7 +32,7 @@
     <nav class="nav" aria-label="워크스페이스">
       <p class="nav-label">WORKSPACE</p>
 
-      <button class="nav-item is-active" type="button" data-route="home" title="홈 (평면 사무실)">
+      <button class="nav-item is-active" type="button" data-route="home" aria-label="홈 (평면 사무실)" title="홈 (평면 사무실)">
         <span class="nav-ico">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-4v-6h-5v6h-4A1.5 1.5 0 0 1 4 19z"/></svg>
         </span>
@@ -53,14 +53,14 @@
         <span class="nav-text">팀장실</span>
       </button>
 
-      <button class="nav-item" type="button" data-route="planning" title="기획·초안부 (제미나이)">
+      <button class="nav-item" type="button" data-route="planning" aria-label="기획·초안부 (제미나이)" title="기획·초안부 (제미나이)">
         <span class="nav-ico">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 13.6 9l5.4 1.6-5.4 1.6L12 17.6l-1.6-5.4L5 10.6 10.4 9z"/><path d="M18.5 15.5 19.2 18l2.3.7-2.3.7-.7 2.3-.7-2.3-2.3-.7 2.3-.7z"/></svg>
         </span>
         <span class="nav-text">기획·초안부 <em>제미나이</em></span>
       </button>
 
-      <button class="nav-item" type="button" data-route="review" title="검수·요약부 (키링)">
+      <button class="nav-item" type="button" data-route="review" aria-label="검수·요약부 (키링)" title="검수·요약부 (키링)">
         <span class="nav-ico">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m8.7 12.2 2.2 2.2 4.4-4.6"/></svg>
         </span>
@@ -141,7 +141,7 @@
         <div class="floor-bar">
           <div class="floor-title">
             <strong>평면 사무실</strong>
-            <span>3개 구역 · 7자리 · 보고 대기 1건</span>
+            <span id="floorMeta">3개 구역 · 7자리 · 보고 대기 1건</span>
           </div>
           <div class="floor-tools">
             <label class="select">
