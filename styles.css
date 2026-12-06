@@ -638,6 +638,7 @@ svg{display:block}
   .seats{flex-direction:row;flex-wrap:wrap;justify-content:center}
   .seats .seat{flex:0 1 260px;max-width:300px}
   .room--ceo .seats,.room--lead .seats{flex-direction:column;align-items:center}
+  .room--ceo .seats .seat,.room--lead .seats .seat{flex:0 0 auto}
   .seats--grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));justify-items:center}
   .seats--grid .seat{max-width:300px}
   .floor-card{padding:12px 12px 14px;border-radius:18px}
