@@ -303,8 +303,7 @@ svg{display:block}
   padding:4px 12px;border-radius:999px;
   box-shadow:0 1px 2px rgba(45,42,37,.05);
 }
-.seats{display:flex;flex-direction:column;gap:10px;flex:1}
-.seats--grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start}
+.seats{display:flex;flex-direction:column;gap:10px;flex:1}.seats--grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start}
 
 .slot-empty{
   border:1px dashed #ddd5e6;border-radius:13px;
@@ -375,6 +374,11 @@ svg{display:block}
 }
 .floor-card:fullscreen .floor-viewport{flex:1;overflow:auto}
 .floor-card:fullscreen .floor{min-width:900px}
+
+@media (min-width:901px){
+  .room--ceo .seats,.room--lead .seats{justify-content:center}
+  .room--team .seats--grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 
 /* ========================= DETAIL VIEW ========================= */
 .crumbs{margin:-8px 0 18px}
