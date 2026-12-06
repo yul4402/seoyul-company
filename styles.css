@@ -380,7 +380,8 @@ svg{display:block}
   width:100%;height:100%;
 }
 .floor-card:fullscreen .floor-viewport{flex:1;overflow:auto}
-.floor-card:fullscreen .floor{min-width:900px}
+.floor-card:fullscreen .floor{min-width:900px;max-width:1480px;width:100%;margin:0 auto}
+.floor-card:fullscreen .floor-bar{max-width:1480px;width:100%;margin:0 auto}
 
 @media (min-width:901px){
   .room--ceo .seats,.room--lead .seats{justify-content:center}
@@ -634,7 +635,7 @@ svg{display:block}
   .floor-tools{width:100%}
   .floor-viewport{padding:10px;border-radius:14px}
   .floor{min-width:0;grid-template-columns:1fr;gap:12px}
-  .floor-card:fullscreen .floor{min-width:0}
+  .floor-card:fullscreen .floor{min-width:0;max-width:none}
   .seats{flex-direction:row;flex-wrap:wrap;justify-content:center}
   .seats .seat{flex:0 1 260px;max-width:300px}
   .room--ceo .seats,.room--lead .seats{flex-direction:column;align-items:center}
